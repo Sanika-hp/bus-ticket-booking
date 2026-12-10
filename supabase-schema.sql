@@ -138,7 +138,6 @@ begin
 end;
 $$;
 
-
 revoke all on function public.create_bus_booking(
   text, text, text, text, text, date, text[], numeric
 ) from public;
