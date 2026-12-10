@@ -75,6 +75,17 @@ const busList = [
     arrival: "06:00 AM",
     price: 780,
     available: 18
+  },
+  {
+    id: 7,
+    name: "Ambari Dream Class",
+    type: "AC Sleeper",
+    from: "Bengaluru",
+    to: "Madikeri",
+    departure: "10:15 PM",
+    arrival: "05:30 AM",
+    price: 690,
+    available: 16
   }
 ];
 
