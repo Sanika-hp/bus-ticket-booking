@@ -88,16 +88,16 @@ const busList = [
     available: 16
   },
   {
-    id: 7,
-    name: "Ambari Dream Class",
-    type: "AC Sleeper",
+    id: 8,
+    name: "KSRTC Flybus",
+    type: "Volvo Multi-Axle AC",
     from: "Bengaluru",
-    to: "Madikeri",
-    departure: "10:15 PM",
-    arrival: "05:30 AM",
-    price: 690,
-    available: 16
-  },
+    to: "Udupi",
+    departure: "10:00 PM",
+    arrival: "06:30 AM",
+    price: 890,
+    available: 19
+  }
 ];
 
 // NAVBAR
