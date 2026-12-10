@@ -35,6 +35,15 @@ export const buses = [
     arrival: '19:00',
     price: 420,
   },
+  {
+    id: 'sahyadri-express',
+    name: 'Sahyadri Express',
+    source: 'Mumbai',
+    destination: 'Nashik',
+    departure: '07:30',
+    arrival: '11:15',
+    price: 410,
+  },
 ];
 
 export function getTodayDate() {
