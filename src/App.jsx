@@ -65,6 +65,17 @@ const busList = [
     price: 450,
     available: 24
   },
+  {
+    id: 6,
+    name: "Rajahamsa Executive",
+    type: "Non-AC Sleeper",
+    from: "Bengaluru",
+    to: "Mangaluru",
+    departure: "09:30 PM",
+    arrival: "06:00 AM",
+    price: 780,
+    available: 18
+  }
 ];
 
 // NAVBAR
