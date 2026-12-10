@@ -36,6 +36,15 @@ export const buses = [
     price: 420,
   },
   {
+  id: 'konkan-queen',
+    name: 'Konkan Queen',
+    source: 'Mumbai',
+    destination: 'Goa',
+    departure: '21:00',
+    arrival: '07:30',
+    price: 850,
+  },
+  {
     id: 'sahyadri-express',
     name: 'Sahyadri Express',
     source: 'Mumbai',
