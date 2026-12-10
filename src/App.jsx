@@ -9,6 +9,11 @@ import {
 } from "react-router-dom";
 import "./App.css";
 
+// BUS DATA CONFIGURATION
+// Stores the details of buses available for booking.
+// Each bus contains its route, timings, ticket price,
+// bus type, and available seat count.
+
 const busList = [
   {
     id: 1,
