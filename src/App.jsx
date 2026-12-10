@@ -97,7 +97,7 @@ const busList = [
     arrival: "06:30 AM",
     price: 890,
     available: 19
-  }
+  },
 ];
 
 // NAVBAR
