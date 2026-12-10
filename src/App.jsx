@@ -53,7 +53,18 @@ const busList = [
     arrival: "06:00 AM",
     price: 950,
     available: 18
-  }
+  },
+  {
+    id: 5,
+    name: "Airavat Club Class",
+    type: "Volvo Multi-Axle AC",
+    from: "Bengaluru",
+    to: "Mysuru",
+    departure: "07:30 AM",
+    arrival: "10:30 AM",
+    price: 450,
+    available: 24
+  },
 ];
 
 // NAVBAR
