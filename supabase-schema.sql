@@ -43,6 +43,7 @@ create or replace function public.create_bus_booking(
   p_selected_seats text[],
   p_total_price numeric
 )
+  
 returns uuid
 language plpgsql
 security definer
@@ -117,6 +118,7 @@ begin
     selected_seats,
     total_price
   )
+    
   values (
     trim(p_passenger_name),
     p_bus_name,
@@ -135,6 +137,7 @@ begin
   return new_booking_id;
 end;
 $$;
+
 
 revoke all on function public.create_bus_booking(
   text, text, text, text, text, date, text[], numeric
