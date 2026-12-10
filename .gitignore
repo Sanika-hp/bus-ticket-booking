@@ -1,5 +1,14 @@
-node_modules
-dist
+# Dependencies
+node_modules/
+
+# Production build
+dist/
+
+# Environment variables and secrets
 .env
-.env.local
+.env.*
+!.env.example
+
+# Operating system files
 .DS_Store
+Thumbs.db
