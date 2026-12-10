@@ -1,3 +1,4 @@
+
 {
   "name": "bus-ticket-booking",
   "version": "1.0.0",
@@ -9,15 +10,15 @@
     "build": "vite build",
     "preview": "vite preview"
   },
-  
   "dependencies": {
-    "@supabase/supabase-js": "^2.0.0"
+    "@supabase/supabase-js": "^2.120.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.6"
   },
-  
   "devDependencies": {
     "vite": "^6.4.6"
   },
-  
   "overrides": {
     "vite": {
       "rollup": "npm:@rollup/wasm-node"

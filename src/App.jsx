@@ -1,157 +1,183 @@
+
 import React, { useState } from "react";
+import { supabase } from "./supabase";
 import {
   Routes,
   Route,
   Link,
+  NavLink,
   useNavigate,
   useLocation,
   Navigate
 } from "react-router-dom";
 import "./App.css";
 
-// BUS DATA CONFIGURATION
-// Stores the details of buses available for booking.
-// Each bus contains its route, timings, ticket price,
-// bus type, and available seat count.
-
+// BUS DATA
 const busList = [
   {
     id: 1,
     name: "KSRTC Express",
-    type: "AC Sleeper",
     from: "Bengaluru",
     to: "Chennai",
+    type: "AC Sleeper",
     departure: "08:00 AM",
     arrival: "02:00 PM",
     price: 850,
-    available: 20
+    seatsAvailable: 20
   },
   {
     id: 2,
     name: "Orange Travels",
-    type: "AC Seater",
     from: "Bengaluru",
-    to: "Chennai",
+    to: "Mysuru",
+    type: "AC Seater",
     departure: "10:00 AM",
     arrival: "04:30 PM",
     price: 650,
-    available: 15
+    seatsAvailable: 15
   },
   {
     id: 3,
     name: "VRL Travels",
-    type: "Non AC Sleeper",
     from: "Bengaluru",
-    to: "Chennai",
+    to: "Hyderabad",
+    type: "Non AC Sleeper",
     departure: "09:00 PM",
     arrival: "05:00 AM",
     price: 750,
-    available: 12
+    seatsAvailable: 12
   },
   {
     id: 4,
     name: "SRS Travels",
-    type: "AC Sleeper",
     from: "Mysuru",
     to: "Hyderabad",
+    type: "AC Sleeper",
     departure: "07:00 PM",
     arrival: "06:00 AM",
     price: 950,
-    available: 18
+    seatsAvailable: 18
   },
   {
     id: 5,
     name: "Airavat Club Class",
-    type: "Volvo Multi-Axle AC",
     from: "Bengaluru",
     to: "Mysuru",
+    type: "Volvo Multi-Axle AC",
     departure: "07:30 AM",
     arrival: "10:30 AM",
     price: 450,
-    available: 24
+    seatsAvailable: 24
   },
   {
     id: 6,
     name: "Rajahamsa Executive",
-    type: "Non-AC Sleeper",
     from: "Bengaluru",
     to: "Mangaluru",
+    type: "Non-AC Sleeper",
     departure: "09:30 PM",
     arrival: "06:00 AM",
     price: 780,
-    available: 18
+    seatsAvailable: 18
   },
   {
     id: 7,
     name: "Ambari Dream Class",
-    type: "AC Sleeper",
     from: "Bengaluru",
     to: "Madikeri",
+    type: "AC Sleeper",
     departure: "10:15 PM",
     arrival: "05:30 AM",
     price: 690,
-    available: 16
+    seatsAvailable: 16
   },
   {
     id: 8,
     name: "KSRTC Flybus",
-    type: "Volvo Multi-Axle AC",
     from: "Bengaluru",
     to: "Udupi",
+    type: "Volvo Multi-Axle AC",
     departure: "10:00 PM",
     arrival: "06:30 AM",
     price: 890,
-    available: 19
-  },
+    seatsAvailable: 19
+  }
 ];
 
 // NAVBAR
-
 function Navbar() {
   return (
-    <nav className="navbar">
-      <Link to="/" className="logo">BusGo</Link>
+    <header className="navbar">
+      <Link to="/" className="brand">
+        <span className="brand-icon">B</span>
+        <span>Bus<span className="brand-highlight">Go</span></span>
+      </Link>
 
-      <div className="nav-links">
-        <Link to="/">Home</Link>
-        <Link to="/book-ticket">Book Ticket</Link>
-        <Link to="/booking">Booking</Link>
-        <Link to="/confirmation">Confirmation</Link>
-        <Link to="/about">About</Link>
-      </div>
-    </nav>
+      <nav className="nav-links">
+        <NavLink to="/" end>Home</NavLink>
+        <NavLink to="/book-ticket">Book Ticket</NavLink>
+        <NavLink to="/booking">Booking</NavLink>
+        <NavLink to="/confirmation">Confirmation</NavLink>
+        <NavLink to="/about">About</NavLink>
+      </nav>
+    </header>
   );
 }
 
 // HOME PAGE
-
 function Home() {
   return (
-    <div className="hero">
+    <main className="hero">
       <div className="hero-content">
-        <span className="tagline">
-          YOUR JOURNEY STARTS HERE
-        </span>
+        <span className="eyebrow">YOUR JOURNEY STARTS HERE</span>
 
         <h1>
           Travel Anywhere,<br />
-          Anytime.
+          <span>Anytime.</span>
         </h1>
 
         <p>
-          Book your bus tickets easily and travel comfortably.
+          Discover convenient bus journeys and book your
+          next trip with ease.
         </p>
 
-        <Link to="/book-ticket" className="primary-link">
-          Book Your Journey
+        <Link to="/book-ticket" className="primary-btn">
+          Book Your Ticket <span>→</span>
         </Link>
+
+        <div className="hero-features">
+          <div>
+            <strong>Easy</strong>
+            <small>Booking process</small>
+          </div>
+          <div>
+            <strong>Multiple</strong>
+            <small>Travel options</small>
+          </div>
+          <div>
+            <strong>Quick</strong>
+            <small>Confirmation</small>
+          </div>
+        </div>
       </div>
-    </div>
+
+      <div className="hero-visual">
+        <div className="travel-circle">BUSGO</div>
+        <div className="bus-illustration">🚌</div>
+
+        <div className="floating-card">
+          <span>✦</span>
+          <div>
+            <strong>Your next trip</strong>
+            <small>Starts with BusGo</small>
+          </div>
+        </div>
+      </div>
+    </main>
   );
 }
 
 // BOOK TICKET PAGE
-
 function BookTicket() {
   const navigate = useNavigate();
 
@@ -159,14 +185,16 @@ function BookTicket() {
   const [to, setTo] = useState("Chennai");
   const [date, setDate] = useState("");
 
-  function searchBuses() {
-    if (!from || !to || !date) {
-      alert("Please enter all travel details!");
+  function searchBuses(e) {
+    e.preventDefault();
+
+    if (from === to) {
+      alert("From and To cities cannot be the same.");
       return;
     }
 
-    if (from === to) {
-      alert("From and To locations cannot be the same!");
+    if (!date) {
+      alert("Please select your journey date.");
       return;
     }
 
@@ -176,283 +204,414 @@ function BookTicket() {
   }
 
   return (
-    <div className="page">
-      <div className="booking-card">
+    <main className="page-container">
+      <div className="page-heading">
+        <span className="eyebrow">PLAN YOUR JOURNEY</span>
         <h1>Book Your Ticket</h1>
-        <p>Enter your journey details below.</p>
-
-        <label>From</label>
-        <select
-          value={from}
-          onChange={e => setFrom(e.target.value)}
-        >
-          {[
-            "Bengaluru",
-            "Chennai",
-            "Mysuru",
-            "Hyderabad",
-            "Mumbai",
-            "Coimbatore"
-          ].map(city => (
-            <option key={city} value={city}>{city}</option>
-          ))}
-        </select>
-
-        <label>To</label>
-        <select
-          value={to}
-          onChange={e => setTo(e.target.value)}
-        >
-          {[
-            "Chennai",
-            "Bengaluru",
-            "Mysuru",
-            "Hyderabad",
-            "Mumbai",
-            "Coimbatore"
-          ].map(city => (
-            <option key={city} value={city}>{city}</option>
-          ))}
-        </select>
-
-        <label>Journey Date</label>
-        <input
-          type="date"
-          min={new Date().toLocaleDateString("en-CA")}
-          value={date}
-          onChange={e => setDate(e.target.value)}
-        />
-
-        <button onClick={searchBuses}>
-          Search Buses
-        </button>
+        <p>Choose your destination and find your journey.</p>
       </div>
-    </div>
+
+      <form className="booking-form" onSubmit={searchBuses}>
+        <div className="form-group">
+          <label>FROM</label>
+          <select
+            value={from}
+            onChange={e => setFrom(e.target.value)}
+          >
+            <option>Bengaluru</option>
+            <option>Chennai</option>
+            <option>Mysuru</option>
+            <option>Hyderabad</option>
+          </select>
+        </div>
+
+        <div className="form-group">
+          <label>TO</label>
+          <select
+            value={to}
+            onChange={e => setTo(e.target.value)}
+          >
+            <option>Chennai</option>
+            <option>Bengaluru</option>
+            <option>Mysuru</option>
+            <option>Hyderabad</option>
+          </select>
+        </div>
+
+        <div className="form-group">
+          <label>JOURNEY DATE</label>
+          <input
+            type="date"
+            value={date}
+            min={new Date().toISOString().split("T")[0]}
+            onChange={e => setDate(e.target.value)}
+            required
+          />
+        </div>
+
+        <button className="primary-btn form-button" type="submit">
+          Search Buses →
+        </button>
+      </form>
+    </main>
   );
 }
 
-// BOOKING / BUS SCHEDULE PAGE
-
-function BookingSchedule() {
+// AVAILABLE BUSES PAGE
+function Booking() {
   const navigate = useNavigate();
   const location = useLocation();
+  const journey = location.state;
 
-  const journey = location.state || {
-    from: "Bengaluru",
-    to: "Chennai",
-    date: new Date().toLocaleDateString("en-CA")
-  };
+  if (!journey) {
+    return <Navigate to="/book-ticket" replace />;
+  }
 
   const availableBuses = busList.filter(
-    bus => bus.from === journey.from && bus.to === journey.to
+    bus =>
+      bus.from === journey.from &&
+      bus.to === journey.to
   );
 
   return (
-    <div className="page">
-      <h1>Available Bus Schedules</h1>
-
-      <p className="route-info">
-        {journey.from} → {journey.to}
-        {" | "}
-        {journey.date}
-      </p>
+    <main className="page-container">
+      <div className="page-heading">
+        <span className="eyebrow">AVAILABLE JOURNEYS</span>
+        <h1>Choose Your Bus</h1>
+        <p>
+          {journey.from} → {journey.to} | {journey.date}
+        </p>
+      </div>
 
       {availableBuses.length === 0 ? (
-        <div className="booking-card">
-          <h2>No buses available</h2>
-          <p>Please select another route.</p>
-          <Link to="/book-ticket" className="primary-link">
-            Search Another Route
+        <div className="empty-state">
+          <h3>No buses found</h3>
+          <p>There are no sample buses available for this route.</p>
+
+          <Link to="/book-ticket" className="primary-btn">
+            Search Again
           </Link>
         </div>
       ) : (
-        availableBuses.map(bus => (
-          <div className="bus-card" key={bus.id}>
-            <div>
-              <h2>{bus.name}</h2>
-              <p>{bus.type}</p>
-              <p>{bus.available} seats available</p>
-            </div>
+        <div className="bus-list">
+          {availableBuses.map(bus => (
+            <div className="bus-card" key={bus.id}>
+              <div className="bus-card-top">
+                <div>
+                  <span className="bus-icon">🚌</span>
+                  <h3>{bus.name}</h3>
+                  <span className="bus-type">{bus.type}</span>
+                </div>
 
-            <div>
-              <h3>{bus.departure}</h3>
-              <small>Departure</small>
-            </div>
+                <div className="bus-price">
+                  <small>Starting from</small>
+                  <strong>₹{bus.price}</strong>
+                  <small>per seat</small>
+                </div>
+              </div>
 
-            <div>
-              <h3>{bus.arrival}</h3>
-              <small>Arrival</small>
-            </div>
+              <div className="journey-times">
+                <div>
+                  <strong>{bus.departure}</strong>
+                  <small>{bus.from}</small>
+                </div>
 
-            <div>
-              <h2>₹{bus.price}</h2>
-              <small>Per seat</small>
-            </div>
+                <span className="journey-line">────────→</span>
 
-            <button
-              onClick={() =>
-                navigate("/seat-selection", {
-                  state: { bus, journey }
-                })
-              }
-            >
-              Select Seats
-            </button>
-          </div>
-        ))
+                <div>
+                  <strong>{bus.arrival}</strong>
+                  <small>{bus.to}</small>
+                </div>
+              </div>
+
+              <div className="bus-card-bottom">
+                <span>{bus.seatsAvailable} seats available</span>
+
+                <button
+                  className="primary-btn"
+                  onClick={() =>
+                    navigate("/seat-selection", {
+                      state: { bus, journey }
+                    })
+                  }
+                >
+                  Select Bus
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
       )}
-    </div>
+    </main>
   );
 }
 
 // SEAT SELECTION PAGE
-
 function SeatSelection() {
   const navigate = useNavigate();
   const location = useLocation();
-
   const data = location.state;
 
   const [seats, setSeats] = useState(1);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
 
   if (!data) {
     return <Navigate to="/book-ticket" replace />;
   }
 
   const { bus, journey } = data;
-  const total = bus.price * seats;
+  const total = seats * bus.price;
 
-  function confirmBooking() {
-    navigate("/confirmation", {
-      state: {
-        bus,
-        journey,
-        seats,
-        total
+  async function confirmBooking() {
+    if (saving) return;
+
+    if (seats < 1 || seats > bus.seatsAvailable) {
+      setError("Please select a valid number of seats.");
+      return;
+    }
+
+    setSaving(true);
+    setError("");
+
+    try {
+      const { error: saveError } = await supabase
+        .from("bookings")
+        .insert({
+          user_id: null,
+          from_city: journey.from,
+          to_city: journey.to,
+          journey_date: journey.date,
+          bus_name: bus.name,
+          seats: seats,
+          total_amount: total,
+          status: "Pending"
+        });
+
+      if (saveError) {
+        throw saveError;
       }
-    });
+
+      navigate("/confirmation", {
+        state: {
+          bus,
+          journey,
+          seats,
+          total,
+          saved: true
+        }
+      });
+    } catch (err) {
+      console.error("Booking error:", err);
+      setError(err.message || "Booking could not be saved.");
+    } finally {
+      setSaving(false);
+    }
   }
 
   return (
-    <div className="page">
-      <div className="booking-card">
+    <main className="page-container">
+      <div className="page-heading">
+        <span className="eyebrow">ALMOST THERE</span>
         <h1>Select Your Seats</h1>
-
-        <h2>{bus.name}</h2>
-        <p>{bus.type}</p>
-
-        <p>
-          Route: {journey.from} → {journey.to}
-        </p>
-
-        <p>Journey Date: {journey.date}</p>
-
-        <p>Departure: {bus.departure}</p>
-
-        <p>Price per seat: ₹{bus.price}</p>
-
-        <label>Number of Seats</label>
-
-        <select
-          value={seats}
-          onChange={e => setSeats(Number(e.target.value))}
-        >
-          {Array.from(
-            { length: Math.min(bus.available, 5) },
-            (_, i) => i + 1
-          ).map(number => (
-            <option key={number} value={number}>
-              {number} Seat{number > 1 ? "s" : ""}
-            </option>
-          ))}
-        </select>
-
-        <h2 className="total">
-          Total Amount: ₹{total}
-        </h2>
-
-        <button onClick={confirmBooking}>
-          Confirm Booking
-        </button>
+        <p>Review your journey and confirm your booking.</p>
       </div>
-    </div>
+
+      <div className="seat-layout">
+        <div className="seat-card">
+          <h3>{bus.name}</h3>
+          <span className="bus-type">{bus.type}</span>
+
+          <div className="detail-row">
+            <span>From</span>
+            <strong>{journey.from}</strong>
+          </div>
+
+          <div className="detail-row">
+            <span>To</span>
+            <strong>{journey.to}</strong>
+          </div>
+
+          <div className="detail-row">
+            <span>Journey date</span>
+            <strong>{journey.date}</strong>
+          </div>
+
+          <div className="detail-row">
+            <span>Departure</span>
+            <strong>{bus.departure}</strong>
+          </div>
+
+          <div className="detail-row">
+            <span>Arrival</span>
+            <strong>{bus.arrival}</strong>
+          </div>
+        </div>
+
+        <div className="seat-card">
+          <h3>Booking Summary</h3>
+
+          <div className="form-group">
+            <label>NUMBER OF SEATS</label>
+
+            <input
+              type="number"
+              min="1"
+              max={bus.seatsAvailable}
+              value={seats}
+              onChange={e =>
+                setSeats(
+                  Math.min(
+                    bus.seatsAvailable,
+                    Math.max(1, Number(e.target.value) || 1)
+                  )
+                )
+              }
+            />
+          </div>
+
+          <div className="detail-row">
+            <span>Price per seat</span>
+            <strong>₹{bus.price}</strong>
+          </div>
+
+          <div className="detail-row">
+            <span>Number of seats</span>
+            <strong>{seats}</strong>
+          </div>
+
+          <div className="total-row">
+            <span>Total Amount</span>
+            <strong>₹{total}</strong>
+          </div>
+
+          {error && <p className="error-message">{error}</p>}
+
+          <button
+            className="primary-btn full-button"
+            onClick={confirmBooking}
+            disabled={saving}
+          >
+            {saving ? "Saving Booking..." : "Confirm Booking"}
+          </button>
+        </div>
+      </div>
+    </main>
   );
 }
 
 // CONFIRMATION PAGE
-
 function Confirmation() {
   const location = useLocation();
   const booking = location.state;
 
-  if (!booking) {
-    return <Navigate to="/" replace />;
+  if (!booking || !booking.saved) {
+    return (
+      <main className="page-container">
+        <div className="empty-state">
+          <h2>No Confirmed Booking Found</h2>
+          <p>Please book a ticket to see your confirmation.</p>
+
+          <Link to="/book-ticket" className="primary-btn">
+            Book Ticket
+          </Link>
+        </div>
+      </main>
+    );
   }
 
   return (
-    <div className="page">
-      <div className="booking-card confirmation">
-        <h1>Booking Confirmed!</h1>
+    <main className="page-container">
+      <div className="confirmation-card">
+        <div className="success-icon">✓</div>
 
-        <p>Your demo booking was completed successfully.</p>
+        <span className="eyebrow">BOOKING SUCCESSFUL</span>
+        <h1>You're All Set!</h1>
 
-        <h2>{booking.bus.name}</h2>
+        <p>Your booking details have been saved successfully.</p>
 
-        <p>
-          Route: {booking.journey.from} → {booking.journey.to}
-        </p>
+        <div className="confirmation-details">
+          <div className="detail-row">
+            <span>Bus</span>
+            <strong>{booking.bus.name}</strong>
+          </div>
 
-        <p>Date: {booking.journey.date}</p>
+          <div className="detail-row">
+            <span>From</span>
+            <strong>{booking.journey.from}</strong>
+          </div>
 
-        <p>Seats: {booking.seats}</p>
+          <div className="detail-row">
+            <span>To</span>
+            <strong>{booking.journey.to}</strong>
+          </div>
 
-        <h2>Total Amount: ₹{booking.total}</h2>
+          <div className="detail-row">
+            <span>Journey date</span>
+            <strong>{booking.journey.date}</strong>
+          </div>
 
-        <Link to="/" className="primary-link">
+          <div className="detail-row">
+            <span>Seats</span>
+            <strong>{booking.seats}</strong>
+          </div>
+
+          <div className="total-row">
+            <span>Total Amount</span>
+            <strong>₹{booking.total}</strong>
+          </div>
+        </div>
+
+        <Link to="/" className="primary-btn">
           Back to Home
         </Link>
       </div>
-    </div>
+    </main>
   );
 }
 
 // ABOUT PAGE
-
 function About() {
   return (
-    <div className="page">
-      <div className="booking-card">
-        <h1>About BusGo</h1>
+    <main className="page-container">
+      <div className="about-card">
+        <span className="eyebrow">ABOUT US</span>
+
+        <h1>Travel Made Simple</h1>
 
         <p>
-          BusGo is a demo bus ticket booking application.
+          BusGo is a bus ticket booking demo designed to make
+          searching for journeys and saving booking details simple.
         </p>
 
-        <p>
-          Our goal is to make travel planning simple and convenient.
-        </p>
+        <Link to="/book-ticket" className="primary-btn">
+          Start Your Journey →
+        </Link>
       </div>
-    </div>
+    </main>
   );
 }
 
 // MAIN APP
-
 function App() {
   return (
-    <>
+    <div className="app">
       <Navbar />
 
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/book-ticket" element={<BookTicket />} />
-        <Route path="/booking" element={<BookingSchedule />} />
+        <Route path="/booking" element={<Booking />} />
         <Route path="/seat-selection" element={<SeatSelection />} />
         <Route path="/confirmation" element={<Confirmation />} />
         <Route path="/about" element={<About />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-    </>
+
+      <footer className="footer">
+        <strong>BusGo</strong>
+        <span>Travel Anywhere, Anytime.</span>
+      </footer>
+    </div>
   );
 }
 
